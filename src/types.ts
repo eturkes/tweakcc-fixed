@@ -197,6 +197,7 @@ export interface MiscConfig {
   tmuxGraphicsPassthrough: boolean;
   disableCtrlZSuspend: boolean;
   unlimitedInstructionSize: boolean;
+  codeModeViaGateway: boolean;
   skipSkillShellValidation: boolean;
   shimmer: ShimmerConfig;
   webFetchUserAgent: string | null;

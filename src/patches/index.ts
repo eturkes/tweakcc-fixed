@@ -153,6 +153,7 @@ import { writeInputCursorColor } from './inputCursorColor';
 import { writeTmuxGraphicsPassthrough } from './tmuxGraphicsPassthrough';
 import { writeDisableCtrlZSuspend } from './disableCtrlZSuspend';
 import { writeUnlimitedInstructionSize } from './unlimitedInstructionSize';
+import { writeCodeModeViaGateway } from './codeModeViaGateway';
 import { writeSkipSkillShellValidation } from './skipSkillShellValidation';
 import { isShimmerCustomized, writeShimmerStyle } from './shimmerStyle';
 import { writeWebFetchUserAgent } from './webFetchUserAgent';
@@ -353,6 +354,13 @@ const PATCH_DEFINITIONS = [
     group: PatchGroup.MISC_CONFIGURABLE,
     description:
       'No char limits on CLAUDE.md and other instruction files (no warnings, no cut nested files)',
+  },
+  {
+    id: 'code-mode-via-gateway',
+    name: 'Code Mode through a gateway',
+    group: PatchGroup.MISC_CONFIGURABLE,
+    description:
+      'Code Mode (experimental) also starts when ANTHROPIC_BASE_URL points at a gateway or proxy (interactive sessions)',
   },
   {
     id: 'skip-skill-shell-validation',
@@ -1646,6 +1654,10 @@ export const applyCustomization = async (
     'unlimited-instruction-size': {
       fn: c => writeUnlimitedInstructionSize(c),
       condition: !!config.settings.misc?.unlimitedInstructionSize,
+    },
+    'code-mode-via-gateway': {
+      fn: c => writeCodeModeViaGateway(c),
+      condition: !!config.settings.misc?.codeModeViaGateway,
     },
     'skip-skill-shell-validation': {
       fn: c => writeSkipSkillShellValidation(c),

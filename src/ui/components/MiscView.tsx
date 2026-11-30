@@ -134,6 +134,7 @@ export function MiscView({ onSubmit }: MiscViewProps) {
     tmuxGraphicsPassthrough: false,
     disableCtrlZSuspend: false,
     unlimitedInstructionSize: false,
+    codeModeViaGateway: false,
     skipSkillShellValidation: false,
     shimmer: { ...DEFAULT_SETTINGS.misc.shimmer },
     webFetchUserAgent: null as string | null,
@@ -1063,6 +1064,20 @@ export function MiscView({ onSubmit }: MiscViewProps) {
             ensureMisc();
             settings.misc!.unlimitedInstructionSize =
               !settings.misc!.unlimitedInstructionSize;
+          });
+        },
+      },
+      {
+        id: 'codeModeViaGateway',
+        title: 'Code Mode through a gateway',
+        description:
+          'Lets Code Mode (experimental) start in an interactive session whose ANTHROPIC_BASE_URL points at a gateway or proxy. Claude Code refuses that by default.',
+        getValue: () => settings.misc?.codeModeViaGateway ?? false,
+        toggle: () => {
+          updateSettings(settings => {
+            ensureMisc();
+            settings.misc!.codeModeViaGateway =
+              !settings.misc!.codeModeViaGateway;
           });
         },
       },

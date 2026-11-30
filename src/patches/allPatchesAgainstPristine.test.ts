@@ -64,6 +64,7 @@ import { writeInputCursorColor } from './inputCursorColor';
 import { writeTmuxGraphicsPassthrough } from './tmuxGraphicsPassthrough';
 import { writeDisableCtrlZSuspend } from './disableCtrlZSuspend';
 import { writeUnlimitedInstructionSize } from './unlimitedInstructionSize';
+import { writeCodeModeViaGateway } from './codeModeViaGateway';
 import { writeSkipSkillShellValidation } from './skipSkillShellValidation';
 import { writeShimmerStyle } from './shimmerStyle';
 import { writeWebFetchUserAgent } from './webFetchUserAgent';
@@ -340,6 +341,7 @@ const INVOCATIONS: Record<PatchId, (src: string) => string | null> = {
   'tmux-graphics-passthrough': c => writeTmuxGraphicsPassthrough(c),
   'disable-ctrl-z': c => writeDisableCtrlZSuspend(c),
   'unlimited-instruction-size': c => writeUnlimitedInstructionSize(c),
+  'code-mode-via-gateway': c => writeCodeModeViaGateway(c),
   'skip-skill-shell-validation': c => writeSkipSkillShellValidation(c),
   'shimmer-style': c =>
     writeShimmerStyle(c, { enabled: false, stepMs: 100, width: 5 }),

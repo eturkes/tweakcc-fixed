@@ -770,6 +770,7 @@ export const DEFAULT_SETTINGS: Settings = {
     tmuxGraphicsPassthrough: false,
     disableCtrlZSuspend: false,
     unlimitedInstructionSize: false,
+    codeModeViaGateway: false,
     skipSkillShellValidation: false,
     shimmer: { enabled: true, stepMs: null, width: null },
     webFetchUserAgent: null,
