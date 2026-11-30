@@ -93,6 +93,51 @@ const PRISTINE_2_1_326 =
   RENDER_2_1_299 +
   SERIALIZER +
   ';var $type="prompt_snapshot";';
+// CC 2.1.329: a session section is appended to the selected prompt in its
+// own declarator before the merge.
+const API_2_1_329 = API_2_1_326.replace(
+  'let $wire=$identity($merge($selected.systemPrompt,$routing.systemContext)),',
+  'let $sectioned=$section($selected.systemPrompt,$current,$source),$wire=$identity($merge($sectioned,$routing.systemContext)),'
+);
+const PRISTINE_2_1_329 =
+  API_2_1_329 +
+  CONTEXT_2_1_322 +
+  RENDER_2_1_299 +
+  SERIALIZER +
+  ';function $section($prompt){return $prompt}var $type="prompt_snapshot";';
+// CC 2.1.331: the session section is gone and a head-row builder taking
+// one parameter precedes the tool-input-copies builder.
+const API_2_1_331 = API_2_1_326.replace(
+  '$copies,$record=()=>',
+  '$copies,$head=($v)=>{let $q=$gather($rows,$unused,{options:$current.options,querySource:$source,head:$other,stamp:$v?{now:()=>$v.timestamp}:$stamp});return $q},$record=()=>'
+);
+const PRISTINE_2_1_331 =
+  API_2_1_331 +
+  CONTEXT_2_1_322 +
+  RENDER_2_1_299 +
+  SERIALIZER +
+  ';var $type="prompt_snapshot";';
+// CC 2.1.332: the stop-hook guard leads with a dependency-list call, a
+// stamp-builder arrow precedes the head-row builder, and the
+// tool-input-copies builder takes a parameter.
+const API_2_1_332 = API_2_1_331.replace(
+  'async function*$loop(){if($halted)',
+  'async function*$loop(){if($deps(()=>[$state,$pending,$note]),$halted)'
+)
+  .replace(
+    '$copies,$head=($v)=>',
+    '$copies,$stampOf=($v)=>$live()?{now:()=>$v.timestamp}:$stamp,$head=($v)=>'
+  )
+  .replace(
+    '$record=()=>{let $next=$extra($rows,$entries,{options:$current.options,querySource:$source,stamp:$stamp,',
+    '$record=($v)=>{let $next=$extra($rows,$entries,{options:$current.options,querySource:$source,stamp:$v?$stampOf($v):$stamp,'
+  );
+const PRISTINE_2_1_332 =
+  API_2_1_332 +
+  CONTEXT_2_1_322 +
+  RENDER_2_1_299 +
+  SERIALIZER +
+  ';function $deps(){}var $type="prompt_snapshot";';
 const TOOLS = [{ name: 'Bash' }, { name: 'Grep' }, { name: 'Glob' }];
 
 type Entry = {
@@ -379,6 +424,12 @@ describe('fff hygiene native call sites', () => {
     ['2.1.322', PRISTINE_2_1_322, true],
     ['2.1.326', PRISTINE_2_1_326, false],
     ['2.1.326', PRISTINE_2_1_326, true],
+    ['2.1.329', PRISTINE_2_1_329, false],
+    ['2.1.329', PRISTINE_2_1_329, true],
+    ['2.1.331', PRISTINE_2_1_331, false],
+    ['2.1.331', PRISTINE_2_1_331, true],
+    ['2.1.332', PRISTINE_2_1_332, false],
+    ['2.1.332', PRISTINE_2_1_332, true],
   ] as const)(
     'cleans resumed API/context maps without changing saved records, shape=%s, enabled=%s',
     async (_shape, pristine, enabled) => {
@@ -602,6 +653,48 @@ describe('fff hygiene native call sites', () => {
     );
     expect(repaired).toContain(
       'leadingTools:$w=>$leading.leadingTools??($w?[$w]:[]),contextRendering:$routing.rendering,'
+    );
+    expect(writeFffInstructionHygiene(repaired)).toBe(repaired);
+  });
+
+  it('wraps the 2.1.331 merged prompt and keeps the head-row builder intact', () => {
+    expect(API_2_1_331).toContain('$head=($v)=>{let $q=$gather(');
+    const repaired = writeFffInstructionHygiene(PRISTINE_2_1_331)!;
+    expect(repaired).not.toBeNull();
+    expect(repaired).toContain('let $wire=(function __tweakccRecordedPrompt(');
+    expect(repaired).toContain(
+      '$head=($v)=>{let $q=$gather($rows,$unused,{options:$current.options,querySource:$source,head:$other,'
+    );
+    expect(repaired).toContain(
+      ',$record=()=>{let $next=$extra($rows,$entries,{options:$current.options,querySource:$source,stamp:$stamp,toolInputCopies:$copies});return $next};'
+    );
+    expect(writeFffInstructionHygiene(repaired)).toBe(repaired);
+  });
+
+  it('scopes the 2.1.332 API selection to the dependency-guarded loop', () => {
+    expect(API_2_1_332).toContain(
+      'if($deps(()=>[$state,$pending,$note]),$halted)'
+    );
+    expect(API_2_1_332).toContain(',$stampOf=($v)=>$live()?');
+    expect(
+      writeFffInstructionHygiene(
+        PRISTINE_2_1_331.replace(
+          'async function*$loop(){if($halted)',
+          'async function*$loop(){if($deps(()=>[$state,$pending,$note]),$halted)'
+        )
+      )
+    ).not.toBeNull();
+    const repaired = writeFffInstructionHygiene(PRISTINE_2_1_332)!;
+    expect(repaired).not.toBeNull();
+    const loop = repaired.indexOf('async function*$loop(){if($deps(');
+    const site = repaired.indexOf(
+      '$selected=(function __tweakccFffToolRecords'
+    );
+    expect(loop).toBeGreaterThan(-1);
+    expect(site).toBeGreaterThan(loop);
+    expect(repaired).toContain('let $wire=(function __tweakccRecordedPrompt(');
+    expect(repaired).toContain(
+      ',$record=($v)=>{let $next=$extra($rows,$entries,{options:$current.options,querySource:$source,stamp:$v?$stampOf($v):$stamp,toolInputCopies:$copies});return $next};'
     );
     expect(writeFffInstructionHygiene(repaired)).toBe(repaired);
   });

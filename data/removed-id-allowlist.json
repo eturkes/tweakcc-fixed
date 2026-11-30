@@ -10227,5 +10227,560 @@
     "verdict": "archived",
     "version": "2.1.328",
     "why": "Renamed to system-reminder-project-document-size-limit-refusal in 2.1.328, which has its own override; the old override was superseded pristine. Archived to ~/.tweakcc/orphans-removed-for-2.1.328/."
+  },
+  "tool-result-computer-use-next-display-scope-explain-first": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-app-right-click-context-menu-refused": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text moved into reworded successor ids that carry their own overrides. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-gh-stand-in-retry-fails-stop": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text now sits inside tool-result-gh-stand-in-proxy-connection-failed-retry-later. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-description-computer-screenshot-use-app-star-variants-mid": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-app-action-dont-escalate-user-working-lead": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text moved into reworded successor ids that carry their own overrides. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-parameter-app-type-overwrite-existing-restore": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-request-access-preferred-background-approval-dialog": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text now sits inside tool-result-computer-use-preferred-background-control. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-artifact-write-db-session-approval-note": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-description-computer-app_release-partial": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-webfetch-site-failed-browser-tools-hint": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-description-app-bring-to-current-space-no-focus": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text moved into reworded successor ids that carry their own overrides. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-parameter-computer-app-type-overwrite-existing-fallback": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text moved into reworded successor ids that carry their own overrides. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-description-app-release-one-app-example": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-hit-test-self-intercept-lead": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text moved into reworded successor ids that carry their own overrides. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-app-not-allowed-frontmost": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-description-computer-app-release": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text now sits inside tool-description-computer-app_release. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-app-release-user-takeover-note": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text moved into reworded successor ids that carry their own overrides. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-next-display-scope-prompt-explain-tail": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-takeover-declined": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text now sits inside tool-result-computer-use-takeover-declined. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-next-display-scope-will-take-over": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-elevated-process-uipi-mid": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text moved into reworded successor ids that carry their own overrides. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-background-action-refusal-prefix": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-description-testing-permission": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-parameter-computer-restore-it-if-replace-was-wrong": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-description-computer-request_access-screen-takeover-consent-guidance": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text now sits inside tool-description-computer-request_access. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-preferred-mode-background": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text now sits inside tool-result-computer-use-preferred-background-control. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "system-reminder-mcp-task-tracking-checks-again-on-user-message": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text moved into reworded successor ids that carry their own overrides. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-since-your-last-one": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-next-display-scope-approved-screen": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-app-partial-delivery-dont-retype": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text moved into reworded successor ids that carry their own overrides. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-description-app-release-before-display-scope": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-next-display-scope-will-prompt": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-overlapping-action-refused": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-clipboard-write-not-granted": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-app-scroll-horizontal-unsupported-ax-path": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text moved into reworded successor ids that carry their own overrides. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-next-display-scope-prompt-user": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-partial-type-do-not-retype": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text moved into reworded successor ids that carry their own overrides. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-request-full-control-first": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-clipboard-unavailable-app-locks-display-scope": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-description-computer-app-scoped-background-limits": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-user-typing-unblocks": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text moved into reworded successor ids that carry their own overrides. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "system-reminder-pdf-whole-document-search-guidance": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-app-scroll-horizontal-unsupported-lead": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text moved into reworded successor ids that carry their own overrides. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-app-action-screen-locked-cont": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text moved into reworded successor ids that carry their own overrides. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-takeover-declined-stay-app": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text now sits inside tool-result-computer-use-takeover-declined. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "data-request-interrupted-system-stopped-turn": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-clipboard-unavailable-app-locks-takeover": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-bash-pattern-or-tilde-word-unchecked": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-description-computer-request_access-screen-takeover-consent-prefix": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text now sits inside tool-description-computer-request_access. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "data-task-notification-remote-control-background-tasks-stopped": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "system-reminder-plan-mode-exit-reuse-plan-file": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-gh-stand-in-retry-fails-read-status": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "system-reminder-at-mention-pdf-not-in-message-read-needed": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-agent-restart-not-resumed-plugin-denied": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text moved into reworded successor ids that carry their own overrides. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "agent-prompt-webfetch-partial-page-content-lead": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; its text moved into reworded successor ids that carry their own overrides. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-connector-file-upload-permission-summary": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-bash-agent-proxy-status-url": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "system-reminder-pdf-reference-max-pages-per-request": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Renamed to system-reminder-large-pdf-read-guidance-start-pages in 2.1.330; the override was re-pointed there. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-computer-use-background-unsupported-reason": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "why": "Absent from prompts-2.1.330.json; the text is gone from the bundle. The override matched its old pristine text, so nothing unique was lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "tool-result-account-on-hold-cannot-sign-in": {
+    "verdict": "archived",
+    "version": "2.1.330",
+    "facing": "ui",
+    "hash": "3c4edb501e0a9e6344384b1cd20d05dc26d50d74",
+    "why": "Ruled not model-facing on 2.1.330: the message only reaches the Claude Design login dialogs and the VS Code host; the one tool path throws a different constant. The override matched pristine text. Archived to ~/.tweakcc/orphans-removed-for-2.1.330/."
+  },
+  "agent-prompt-first-tasks-facts-end-pick": {
+    "verdict": "archived",
+    "version": "2.1.331",
+    "why": "Absent from prompts-2.1.331.json; the text is gone from the bundle. Override is verbatim 2.1.330 pristine (no trim); the first-tasks suggester message is gone from the bundle, so nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.331/."
+  },
+  "agent-prompt-first-tasks-recent-commits-header": {
+    "verdict": "archived",
+    "version": "2.1.331",
+    "why": "Absent from prompts-2.1.331.json; the text is gone from the bundle. Override is verbatim 2.1.330 pristine (no trim); the first-tasks suggester message is gone from the bundle, so nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.331/."
+  },
+  "agent-prompt-first-tasks-repo-facts-opening": {
+    "verdict": "archived",
+    "version": "2.1.331",
+    "why": "Absent from prompts-2.1.331.json; the text is gone from the bundle. Override is verbatim 2.1.330 pristine (no trim); the first-tasks suggester message is gone from the bundle, so nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.331/."
+  },
+  "skill-steward-stop-with-no-watch": {
+    "verdict": "archived",
+    "version": "2.1.331",
+    "why": "Absent from prompts-2.1.331.json; the text is gone from the bundle. Override was a verbatim copy of 2.1.330 pristine (no trims), so nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.331/."
+  },
+  "system-reminder-connector-download-refusal-no-person": {
+    "verdict": "archived",
+    "version": "2.1.331",
+    "why": "Absent from prompts-2.1.331.json; the text is gone from the bundle. Override was verbatim 2.1.330 pristine (no trim), so nothing unique is lost; the reason fragment (\"nobody could be asked to allow it in this session\") no longer exists in 2.1.331. Archived to ~/.tweakcc/orphans-removed-for-2.1.331/."
+  },
+  "system-reminder-connector-download-refusal-no-session-token": {
+    "verdict": "archived",
+    "version": "2.1.331",
+    "why": "Absent from prompts-2.1.331.json; the text is gone from the bundle. Override was verbatim 2.1.330 pristine (no trim), so nothing unique is lost; the reason fragment (\"this cloud session has no session token…\") no longer exists in 2.1.331. Archived to ~/.tweakcc/orphans-removed-for-2.1.331/."
+  },
+  "system-reminder-connector-download-refusal-not-allowed-in-cloud-chat": {
+    "verdict": "archived",
+    "version": "2.1.331",
+    "why": "Absent from prompts-2.1.331.json; the text is gone from the bundle. Override was verbatim 2.1.330 pristine (no trim), so nothing unique is lost; the reason fragment (\"Anthropic's download service doesn't allow downloads in this cloud session…\") no longer exists in 2.1.331. Archived to ~/.tweakcc/orphans-removed-for-2.1.331/."
+  },
+  "system-reminder-connector-download-refusal-question-timed-out": {
+    "verdict": "archived",
+    "version": "2.1.331",
+    "why": "Absent from prompts-2.1.331.json; the text is gone from the bundle. Override was verbatim 2.1.330 pristine (no trim), so nothing unique is lost; the reason fragment (\"nobody answered the question asking to download it…\") no longer exists in 2.1.331. Archived to ~/.tweakcc/orphans-removed-for-2.1.331/."
+  },
+  "system-reminder-connector-download-refusal-question-too-long": {
+    "verdict": "archived",
+    "version": "2.1.331",
+    "why": "Absent from prompts-2.1.331.json; the text is gone from the bundle. Override was verbatim 2.1.330 pristine (no trim), so nothing unique is lost; the reason fragment (\"the list of files was too long to show in one question…\") no longer exists in 2.1.331. Archived to ~/.tweakcc/orphans-removed-for-2.1.331/."
+  },
+  "system-reminder-connector-download-refusal-unattended": {
+    "verdict": "archived",
+    "version": "2.1.331",
+    "why": "Absent from prompts-2.1.331.json; the text is gone from the bundle. Override was verbatim 2.1.330 pristine (no trim), so nothing unique is lost; the reason fragment (\"in a cloud session, files aren't downloaded for a tool call that runs in the background…\") no longer exists in 2.1.331. Archived to ~/.tweakcc/orphans-removed-for-2.1.331/."
+  },
+  "system-reminder-connector-download-typed-answer-note": {
+    "verdict": "archived",
+    "version": "2.1.331",
+    "why": "Absent from prompts-2.1.331.json; the text is gone from the bundle. Override was verbatim 2.1.330 pristine (no trim), so nothing unique is lost; the typed-answer note is gone together with the download question. Archived to ~/.tweakcc/orphans-removed-for-2.1.331/."
+  },
+  "tool-parameter-designsync-inline-data-localpath-tail": {
+    "verdict": "archived",
+    "version": "2.1.331",
+    "why": "Absent from prompts-2.1.331.json; the text is gone from the bundle. Override is verbatim old pristine fragment; its role is now carried by the reused tool-parameter-write-files-inline-data string (\"... and pass localPath.\"); nothing unique lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.331/."
+  },
+  "tool-parameter-senduserfile-inline-data": {
+    "verdict": "archived",
+    "version": "2.1.331",
+    "why": "Absent from prompts-2.1.331.json; the text is gone from the bundle. Override is verbatim old pristine fragment; nothing unique lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.331/."
+  },
+  "tool-result-mcp-skill-per-server-cap": {
+    "verdict": "archived",
+    "version": "2.1.331",
+    "why": "Absent from prompts-2.1.331.json; the text is gone from the bundle. Override is verbatim old pristine (no trim), so nothing unique; archiving loses nothing. Archived to ~/.tweakcc/orphans-removed-for-2.1.331/."
+  },
+  "tool-result-remote-tool-shared-request-too-large-retry": {
+    "verdict": "archived",
+    "version": "2.1.331",
+    "why": "Absent from prompts-2.1.331.json; the text is gone from the bundle. Override is verbatim old pristine (no trim), so nothing unique; archiving loses nothing. Archived to ~/.tweakcc/orphans-removed-for-2.1.331/."
+  },
+  "system-prompt-local-command-stdout-framing-tag-2": {
+    "verdict": "archived",
+    "version": "2.1.331",
+    "why": "2.1.331 passes local command output through an escaper, so this unescaped framing tag is gone; the escaped shape is framing-tag-3. The override matched its old pristine text. Archived to ~/.tweakcc/orphans-removed-for-2.1.331/."
+  },
+  "system-prompt-local-command-stdout-framing-tag-7": {
+    "verdict": "archived",
+    "version": "2.1.331",
+    "why": "Renamed to system-prompt-local-command-stdout-framing-tag-8 in 2.1.331 (same site, output now escaped); the override was re-pointed there. Archived to ~/.tweakcc/orphans-removed-for-2.1.331/."
+  },
+  "data-tools-external-d-ts": {
+    "verdict": "archived",
+    "version": "2.1.331",
+    "facing": "internal",
+    "hash": "e89c33f2efa921a69b85700c29dfd204f9d3da19",
+    "why": "The asset is still bundled, but in 2.1.331 its only reader is the claude plugin validate type-check runner; the tools .d.ts beside a mod is now generated at runtime from the running tools' schemas. Not folded into data-claude-code-d-ts. The override matched its old pristine text. Archived to ~/.tweakcc/orphans-removed-for-2.1.331/."
+  },
+  "system-reminder-device-mcp-serving-not-offered-list": {
+    "verdict": "archived",
+    "version": "2.1.331",
+    "facing": "ui",
+    "hash": "26e1f2d93761c6adc2221da484b8de1f0185377b",
+    "why": "Ruled not model-facing on 2.1.331: the notice goes to an informational system transcript message the API never receives, the same route as its ui sibling. Archived to ~/.tweakcc/orphans-removed-for-2.1.331/."
+  },
+  "data-github-app-installation-pr-description": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "facing": "ui",
+    "hash": "2dbe0b7c5623b00df794ff77657e5740c0457ba6",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override is a verbatim copy of the 2.1.331 pristine (no deliberate cuts), so nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "data-you-should-know-artifact-press-consent": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override is a verbatim copy of the 2.1.331 pristine (no deliberate cuts), so nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "skill-stuck-slash-command": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override was a deliberate trim of the old /stuck skill (same steps, Slack post rules and channel ID, shorter wording). It carried nothing unique, and the skill is gone. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "slash-command-steward-git-base-unknown-name-it": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override is a verbatim copy of the old pristine; nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "slash-command-steward-git-push-tags-submodules-set": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override is a verbatim copy of the old pristine; nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "slash-command-terminal-setup-zed-keymap-symlink": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override is a verbatim copy of the old pristine; nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "system-prompt-env-info-shell-stands-here-clause": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override was verbatim 2.1.331 pristine; nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "system-prompt-skillify-current-session": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override was a compression trim of pristine (deliberate), so nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "system-reminder-document-over-context-window-placeholder": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override was verbatim 2.1.331 pristine; nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "system-reminder-instruction-files-not-loaded-above-note": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override was verbatim 2.1.325 pristine; nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "system-reminder-instruction-files-not-loaded-list": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override was verbatim 2.1.325 pristine; nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "system-reminder-pdf-over-context-window-placeholder": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override was verbatim 2.1.331 pristine; nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "system-reminder-project-docs-attached-as-documents": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override was verbatim 2.1.318 pristine; nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "system-reminder-project-document-too-large-to-rewrite-refusal": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override was verbatim 2.1.310 pristine; nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "system-reminder-unloaded-instruction-files-trust-guidance": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override was verbatim 2.1.325 pristine; nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "tool-description-send-user-file-status-guidance-no-notification": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; its text was folded into tool-description-senduserfile. Override was verbatim 2.1.325 pristine; its unique \"Neither one sends a notification\u2026/call the notify tool\" sentences are gone from the bundle, so nothing live is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "tool-description-send-user-file-status-guidance": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; its text now lives inside the existing id tool-description-senduserfile. Override was a verbatim copy of 2.1.331 pristine, so nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "tool-result-auto-mode-call-predates-switch-resend": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override was verbatim 2.1.328 pristine; nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "tool-result-bash-git-variable-runs-program-approve-if-trusted": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "facing": "internal",
+    "hash": "16f04f423f3236b7c2f8fb9e8efaf5ea9374be78",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override was verbatim 2.1.326 pristine; nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "tool-result-computer-use-key-chord-layout-system-shortcut-refused": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override is verbatim 2.1.331 pristine (no trim), so nothing unique is lost; archive it. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "tool-result-computer-use-key-chord-retry-or-request-grant": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; its text now lives inside the existing id tool-result-computer-use-key-chord-system-shortcut-refused. Override was a verbatim copy of 2.1.331 pristine, so nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "tool-result-computer-use-key-chord-retry-or-shortcut-itself": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; its text was folded into tool-result-computer-use-key-chord-system-shortcut-refused. Override is verbatim 2.1.331 pristine (no trim), so nothing unique is lost; archive it. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "tool-result-computer-use-system-shortcut-org-app-list-no-grant": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; its text was folded into tool-result-computer-use-org-limit-system-key-combos. Override is verbatim 2.1.331 pristine (no trim), so nothing unique is lost; archive it. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "tool-result-file-upload-auto-mode-refused": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override is verbatim 2.1.331 pristine (no trim), so nothing unique is lost; archive it. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "tool-result-output-not-harness-message-notice": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override is verbatim 2.1.331 pristine (no trim), so nothing unique is lost; archive it. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "tool-result-persisted-first-bytes-saved-rest-dropped": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override is verbatim 2.1.331 pristine (no trim), so nothing unique is lost; archive it. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "tool-result-persisted-lines-too-long-shell-hint": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override is verbatim 2.1.331 pristine (no trim), so nothing unique is lost; archive it. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "tool-result-persisted-output-long-result-guidance": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override is verbatim 2.1.331 pristine (no trim), so nothing unique is lost; archive it. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "tool-result-persisted-read-in-parts-hint": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; its text now lives inside the existing id tool-result-read-file-full-read-unavailable. Override was a verbatim copy of 2.1.331 pristine, so nothing unique is lost. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
+  },
+  "tool-result-persisted-whole-result-saved-at": {
+    "verdict": "archived",
+    "version": "2.1.332",
+    "why": "Absent from prompts-2.1.332.json; the text is gone from the bundle or no longer reaches the model. Override is verbatim 2.1.331 pristine (no trim), so nothing unique is lost; archive it. Archived to ~/.tweakcc/orphans-removed-for-2.1.332/."
   }
 }

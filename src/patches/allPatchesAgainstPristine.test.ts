@@ -96,6 +96,7 @@ import { writeResponsiveMode } from './responsiveMode';
 import { writeSessionMemory } from './sessionMemory';
 import { writeSwapRipgrepForFff } from './swapRipgrepForFff';
 import { writeFffBashReads } from './fffBashReads';
+import { writeEverythingGlob } from './everythingGlob';
 import { writeDreamMode } from './dreamMode';
 import { writeLeanMemoryTypes } from './leanMemoryTypes';
 import { writeToolsets } from './toolsets';
@@ -427,6 +428,7 @@ const INVOCATIONS: Record<PatchId, (src: string) => string | null> = {
   'worktree-mode': c => writeWorktreeMode(c),
   'session-memory': c => writeSessionMemory(c),
   'swap-ripgrep-for-fff': c => writeSwapRipgrepForFff(c, FFF_WRAPPER_PATH),
+  'everything-glob': c => writeEverythingGlob(c, 'C:\\tools\\es.exe'),
   'fff-bash-reads': c => {
     const search = writeSwapRipgrepForFff(c, FFF_WRAPPER_PATH);
     return search === null
@@ -535,6 +537,15 @@ const skipReason = !ENABLED
         'TWEAKCC_BUN_PATH to its binary'
       : null;
 
+describe.runIf(ENABLED && skipReason !== null)(
+  'pristine gate prerequisites',
+  () => {
+    it('has everything the gate needs', () => {
+      expect.fail(skipReason ?? '');
+    });
+  }
+);
+
 describe.skipIf(skipReason !== null)('every patch vs. pristine cli.js', () => {
   const outcomes = new Map<PatchId, PatchOutcome>();
   let scratch = '';
@@ -554,7 +565,7 @@ describe.skipIf(skipReason !== null)('every patch vs. pristine cli.js', () => {
       const consoleError = console.error;
       console.error = (...args: unknown[]) => {
         errors.push(args.map(String).join(' '));
-        consoleError(...args);
+        if (!EXPECTED_NULL[id]) consoleError(...args);
       };
       try {
         result = INVOCATIONS[id](source);

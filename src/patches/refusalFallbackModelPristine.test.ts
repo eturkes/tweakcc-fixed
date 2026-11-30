@@ -36,6 +36,15 @@ const skipReason = !ENABLED
     ? NO_PRISTINE_CLI_JS
     : null;
 
+describe.runIf(ENABLED && skipReason !== null)(
+  'pristine gate prerequisites',
+  () => {
+    it('has everything the gate needs', () => {
+      expect.fail(skipReason ?? '');
+    });
+  }
+);
+
 /**
  * Lift `function NAME(...){...}` whole, by counting braces from its opening.
  * Minified names are reused from one module to the next, so given an `anchor`
@@ -99,8 +108,16 @@ const moduleText = (src: string, header: string): string => {
   return src.slice(start + header.length, end < 0 ? undefined : end);
 };
 
-/** Each top-level declaration of a module, as an expression for its value. */
-const declarations = (text: string): Map<string, string> => {
+interface ModuleDeclarations {
+  /** Each top-level declaration, as an expression for its value. */
+  declared: Map<string, string>;
+  /** Each imported name: the importing path and the name it exports. */
+  imported: Map<string, [string, string]>;
+  /** Each exported name: the name declared for it. */
+  exported: Map<string, string>;
+}
+
+const declarations = (text: string): ModuleDeclarations => {
   const file = ts.createSourceFile(
     'module.js',
     text,
@@ -111,7 +128,38 @@ const declarations = (text: string): Map<string, string> => {
   const source = (node: ts.Node): string =>
     text.slice(node.getStart(file), node.end);
   const out = new Map<string, string>();
+  const imported = new Map<string, [string, string]>();
+  const exported = new Map<string, string>();
   for (const statement of file.statements) {
+    if (
+      ts.isImportDeclaration(statement) &&
+      ts.isStringLiteral(statement.moduleSpecifier)
+    ) {
+      const bindings = statement.importClause?.namedBindings;
+      if (bindings && ts.isNamedImports(bindings)) {
+        for (const element of bindings.elements) {
+          imported.set(element.name.text, [
+            statement.moduleSpecifier.text,
+            (element.propertyName ?? element.name).text,
+          ]);
+        }
+      }
+      continue;
+    }
+    if (
+      ts.isExportDeclaration(statement) &&
+      !statement.moduleSpecifier &&
+      statement.exportClause &&
+      ts.isNamedExports(statement.exportClause)
+    ) {
+      for (const element of statement.exportClause.elements) {
+        exported.set(
+          element.name.text,
+          (element.propertyName ?? element.name).text
+        );
+      }
+      continue;
+    }
     if (
       (ts.isFunctionDeclaration(statement) ||
         ts.isClassDeclaration(statement)) &&
@@ -134,37 +182,72 @@ const declarations = (text: string): Map<string, string> => {
       }
     }
   }
-  return out;
+  return { declared: out, imported, exported };
+};
+
+type Scope = ((name: string) => unknown) & {
+  exported: (name: string) => unknown;
 };
 
 /**
- * A module's declarations, each evaluated the first time something reads it,
- * in a scope where the names it reads resolve the same way. A name the module
- * does not declare and that is not a global is a stub returning nothing.
+ * The scopes of a bundle's modules, by module header. Each module's
+ * declarations are evaluated the first time something reads them, in a scope
+ * where the names they read resolve the same way: a name the module imports
+ * from another module of the bundle resolves in that module's scope, and a
+ * name the module neither declares nor imports from the bundle, and that is
+ * not a global, is a stub returning nothing.
  */
-const moduleScope = (text: string): ((name: string) => unknown) => {
-  const declared = declarations(text);
-  const values = new Map<string, unknown>();
-  const stub = () => undefined;
-  const scope: Record<string, unknown> = new Proxy(
-    {},
-    {
-      has: (_, key) =>
-        typeof key === 'string' && (declared.has(key) || !(key in globalThis)),
-      get: (_, key) => {
-        if (typeof key !== 'string') return undefined;
-        if (values.has(key)) return values.get(key);
-        const code = declared.get(key);
-        if (code === undefined) return stub;
-        const value = new Function('scope', `with (scope) { return ${code}; }`)(
-          scope
-        );
-        values.set(key, value);
-        return value;
-      },
-    }
-  );
-  return name => scope[name];
+const bundleScopes = (
+  src: string,
+  overrides: Record<string, Record<string, unknown>> = {}
+): ((header: string) => Scope) => {
+  const scopes = new Map<string, Scope>();
+  const headerOf = (path: string): string | undefined => {
+    const at = src.indexOf(`:${path}@@*/`);
+    return at < 0 ? undefined : moduleHeaderAt(src, at);
+  };
+  const scopeOf = (header: string): Scope => {
+    const known = scopes.get(header);
+    if (known) return known;
+    const { declared, imported, exported } = declarations(
+      moduleText(src, header)
+    );
+    const values = new Map<string, unknown>();
+    const stub = () => undefined;
+    const resolve = (key: string): unknown => {
+      if (Object.hasOwn(overrides[header] ?? {}, key))
+        return overrides[header]![key];
+      const code = declared.get(key);
+      if (code !== undefined) {
+        return new Function('scope', `with (scope) { return ${code}; }`)(scope);
+      }
+      const from = imported.get(key);
+      const source = from && headerOf(from[0]);
+      return source ? scopeOf(source).exported(from[1]) : stub;
+    };
+    const scope: Record<string, unknown> = new Proxy(
+      {},
+      {
+        has: (_, key) =>
+          typeof key === 'string' &&
+          (declared.has(key) ||
+            imported.has(key) ||
+            Object.hasOwn(overrides[header] ?? {}, key) ||
+            !(key in globalThis)),
+        get: (_, key) => {
+          if (typeof key !== 'string') return undefined;
+          if (!values.has(key)) values.set(key, resolve(key));
+          return values.get(key);
+        },
+      }
+    );
+    const named = Object.assign((name: string) => scope[name], {
+      exported: (name: string) => scope[exported.get(name) ?? name],
+    });
+    scopes.set(header, named);
+    return named;
+  };
+  return scopeOf;
 };
 
 interface RefusalResult {
@@ -181,6 +264,7 @@ interface RoutingSites {
   supplier: string;
   supplierModule: string;
   wrapper?: string;
+  servedTable?: string;
 }
 
 const routingSites = (src: string): RoutingSites => {
@@ -194,32 +278,51 @@ const routingSites = (src: string): RoutingSites => {
     supplier: supplier.name,
     supplierModule: moduleHeaderAt(src, supplier.index),
     wrapper: supplier.wrapper?.name,
+    servedTable: supplier.wrapper?.servedTable,
   };
 };
+
+type Routes = Record<string, string | string[]>;
 
 type Router = (
   flagged: string,
   category: string,
-  usable?: (model: string) => boolean
+  usable?: (model: string) => boolean,
+  served?: Routes
 ) => RefusalResult;
+
+/**
+ * The served table stands in as the table the served model catalogue sends,
+ * as given: the real one reads the session's model catalogue, which a test has
+ * none of, and what is under test is the patch's merge over its answer.
+ */
+const servedStandIns = (sites: RoutingSites): Record<string, unknown> =>
+  sites.servedTable
+    ? {
+        [sites.servedTable]: (
+          _canonical: string,
+          served: Routes | undefined
+        ) => (served === undefined ? undefined : { ...served }),
+      }
+    : {};
 
 /**
  * The bundle's routing as the main loop calls it: the supplier's routes as the
  * override, and a resolver standing for "can this session use that model".
  */
 const routerOf = (src: string, sites: RoutingSites): Router => {
-  const walkerScope = moduleScope(moduleText(src, sites.walkerModule));
-  const supplierScope =
-    sites.supplierModule === sites.walkerModule
-      ? walkerScope
-      : moduleScope(moduleText(src, sites.supplierModule));
+  const scopeOf = bundleScopes(src, {
+    [sites.supplierModule]: servedStandIns(sites),
+  });
+  const walkerScope = scopeOf(sites.walkerModule);
+  const supplierScope = scopeOf(sites.supplierModule);
   const walk = walkerScope(sites.walker) as (
     e: Record<string, unknown>
   ) => RefusalResult;
   const supply = sites.wrapper
     ? (supplierScope(sites.wrapper) as (e: Record<string, unknown>) => unknown)
     : (supplierScope(sites.supplier) as () => unknown);
-  return (flagged, category, usable = model => !REJECTED.has(model)) =>
+  return (flagged, category, usable = model => !REJECTED.has(model), served) =>
     walk({
       originalModelCanonical: flagged,
       apiRefusalCategory: category,
@@ -228,7 +331,7 @@ const routerOf = (src: string, sites: RoutingSites): Router => {
       resolveTarget: (model: string) => (usable(model) ? model : undefined),
       routesOverride: supply({
         canonical: flagged,
-        servedRefusalRoutes: undefined,
+        servedRefusalRoutes: served,
       }),
     });
 };
@@ -342,6 +445,64 @@ describe.skipIf(skipReason !== null)('refusal routing, executed', () => {
       }
     }
     expect(compared).toBeGreaterThan(0);
+  });
+
+  it('keeps the catch-all for every category the configuration leaves out', () => {
+    const key = 'CLAUDE_CODE_REFUSAL_FALLBACK_CATCH_ALL';
+    const before = process.env[key];
+    process.env[key] = '1';
+    try {
+      const configured = categories[0]!;
+      const patched = patchedWith({ [configured]: 'claude-user-choice' });
+      let caught = 0;
+      for (const flagged of FLAGGED) {
+        for (const category of [...categories, 'nosuch']) {
+          if (category === configured) continue;
+          const want = stock(flagged, category);
+          if (want.matched === 'catch_all') caught++;
+          expect(patched(flagged, category), `${flagged} ${category}`).toEqual(
+            want
+          );
+        }
+      }
+      expect(caught).toBeGreaterThan(0);
+    } finally {
+      if (before === undefined) delete process.env[key];
+      else process.env[key] = before;
+    }
+  });
+
+  it('merges configured routes over a served table and leaves its other routes alone', () => {
+    expect(
+      sites.wrapper,
+      'served routes pass through the 2.1.328+ override wrapper'
+    ).toBeDefined();
+    const usable = (model: string) => !REJECTED.has(model);
+    const flagged = FLAGGED.find(f => stockRouted(f).length > 0)!;
+    const category = stockRouted(flagged)[0]!;
+    const want = 'claude-served-choice';
+    expect(pick(stock(flagged, category))).not.toEqual({
+      matched: 'category',
+      model: want,
+    });
+    const served = { [category]: want };
+    const withServed = stock(flagged, category, usable, served);
+    expect(pick(withServed)).toEqual({ matched: 'category', model: want });
+    const other = categories.find(c => c !== category);
+    if (other) {
+      const patched = patchedWith({ [other]: 'claude-user-choice' });
+      expect(pick(patched(flagged, category, usable, served))).toEqual(
+        pick(withServed)
+      );
+    }
+    const onTop = patchedWith({ [category]: 'claude-user-choice' });
+    expect(pick(onTop(flagged, category, usable, served))).toEqual({
+      matched: 'category',
+      model: 'claude-user-choice',
+    });
+    expect(
+      pick(onTop(flagged, category, m => m !== 'claude-user-choice', served))
+    ).toEqual(pick(withServed));
   });
 });
 

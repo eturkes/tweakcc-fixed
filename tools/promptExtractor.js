@@ -1140,9 +1140,127 @@ const CURATED_IDENTIFIER_MAPS = {
       },
     },
   ],
+  // Upstream names by position; slots 18-20 are the earlier-reviews sentence
+  // builder, the review-comment snapshot it reads and the pull request lookup.
+  'skill-steward-start-pull-request-watch': [
+    {
+      identifiers: [
+        0, 1, 2, 2, 3, 4, 5, 6, 7, 8, 7, 9, 10, 11, 4, 12, 6, 13, 14, 2, 15, 16,
+        17, 15, 17, 12, 1, 18, 19, 20, 15, 20, 15, 15, 21, 2, 2, 15, 22, 23, 2,
+        24, 1, 1, 25, 2, 26,
+      ],
+      identifierMap: {
+        0: 'STEWARD_COMMAND_NAME',
+        1: 'SHOULD_REVIEW',
+        2: 'WATCHED_PULL_REQUEST',
+        3: 'COMMAND_LEADING_NOTE',
+        4: 'TERMS_ALREADY_SHOWN',
+        5: 'TERMS_SHOWN_NOTE',
+        6: 'FORMAT_QUOTED_LINES_FN',
+        7: 'STARTUP_SUMMARY_LINES',
+        8: 'BUILD_STARTUP_REPLY_INSTRUCTIONS_FN',
+        9: 'WATCH_TERMS',
+        10: 'AUTO_MERGE_WARNING_GUIDANCE',
+        11: 'USE_FOLDED_TERMS',
+        12: 'USER_WATCH_COMMAND',
+        13: 'FULL_TERMS_LINES',
+        14: 'BUILD_WATCH_RULES_FN',
+        15: 'WATCH_COMMANDS',
+        16: 'STOP_COMMAND',
+        17: 'UNCOMMITTED_WORK_NOTICE_SHOWN',
+        18: 'DESCRIBE_EARLIER_REVIEWS_FN',
+        19: 'COMMENT_SNAPSHOT',
+        20: 'PULL_REQUEST_LOOKUP',
+        21: 'REVIEW_TOOL_GUIDANCE',
+        22: 'SCHEDULE_WAKEUP_TOOL_NAME',
+        23: 'FORMAT_WATCH_PROMPT_FN',
+        24: 'FIRST_PASS_DELAY_SECONDS',
+        25: 'BUILD_WAIT_AND_STOP_GUIDANCE_FN',
+        26: 'REPORT_BEFORE_WAKE',
+      },
+    },
+  ],
+  // Upstream names by position; slot 0 is /ship-local, slot 2 the push outcome,
+  // slot 9 why no watch started and slot 10 the usage-billing note.
+  'skill-steward-review-only': [
+    {
+      identifiers: [
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 17,
+        17, 18, 17, 17, 19, 11, 17, 17, 17, 18, 17, 17, 12, 13, 12, 12, 13, 20,
+      ],
+      identifierMap: {
+        0: 'SHIP_LOCAL_COMMAND_NAME',
+        1: 'COMMAND_LEADING_NOTE',
+        2: 'PUSH_OUTCOME',
+        3: 'IS_IN_A_ROW_FIELD',
+        4: 'PRIOR_COMMAND_OUTPUT_NOTE',
+        5: 'BUILD_REPLY_OPENING_INSTRUCTIONS_FN',
+        6: 'STARTUP_SUMMARY_LINES',
+        7: 'TERMS_DISPLAY',
+        8: 'TERMS_WERE_SHOWN_FIELD',
+        9: 'WATCH_NOT_STARTED_REASON',
+        10: 'USAGE_BILLING_NOTE',
+        11: 'REVIEW_EFFORT',
+        12: 'MAY_FIX_FINDINGS',
+        13: 'MAY_RUN_REVIEWED_CODE',
+        14: 'HOSTED_AGENT_TAKEOVER',
+        15: 'WATCH_START_REFUSAL',
+        16: 'REVIEW_TOOL_GUIDANCE',
+        17: 'PULL_REQUEST_LOOKUP',
+        18: 'LOOKUP_KIND_FIELD',
+        19: 'FETCH_BASE_COMMAND',
+        20: 'PROTECTED_EDIT_PATHS',
+      },
+    },
+  ],
 };
 
 const NEW_PROMPT_ASSIGNMENTS = [
+  // 2.1.330 ships two design-sync skills side by side, the claude.ai/design
+  // one and one that publishes to a Design System artifact, each with its own
+  // Storybook source-shape sub-skill. Both SKILL.md files say `name:
+  // design-sync`, so frontmatter inference gives them one id and the
+  // disambiguator numbers them by position. The claude.ai/design files keep
+  // the old ids; the artifact files get their own.
+  {
+    matcher: t =>
+      t.startsWith(
+        '---\nname: design-sync\ndescription: Publish a React design system to a Design System artifact'
+      ),
+    name: 'Skill: design-sync (Design System artifact)',
+    id: 'skill-design-sync-artifact',
+    description:
+      'Bundled design-sync skill that publishes a React design system to a Design System artifact on claude.ai instead of claude.ai/design.',
+  },
+  {
+    matcher: t =>
+      t.startsWith('# Storybook source shape') &&
+      t.includes('the same bundle the design agent builds with'),
+    name: 'Skill: /design-sync Storybook source shape (Design System artifact)',
+    id: 'skill-design-sync-artifact-storybook-source-shape',
+    description:
+      'Storybook source-shape sub-skill of the design-sync skill that publishes to a Design System artifact.',
+  },
+  // 2.1.330 Phase 0 of the code-review skill diffs against origin/HEAD unless
+  // a target is named; the @{upstream} wording survives as a separate branch.
+  {
+    matcher: t =>
+      t.startsWith('## Phase 0 — Gather the diff\n\nUnless a review target'),
+    name: 'Skill: Code Review (Phase 0 — gather the diff)',
+    id: 'skill-code-review-phase-0-gather-diff',
+    description:
+      'Phase 0 of the code-review skill: gather the unified diff under review against origin/HEAD unless a review target is named.',
+  },
+  {
+    matcher: t =>
+      t.startsWith(
+        '## Phase 0 — Gather the diff\n\nRun \\`git diff @{upstream}'
+      ),
+    name: 'Skill: Code Review (Phase 0 — upstream diff)',
+    id: 'skill-code-review-phase-0-gather-diff-upstream',
+    description:
+      'Phase 0 branch of the code-review skill that diffs against the upstream branch, falling back to main or HEAD~1.',
+  },
   // 2.1.233 — the OTHER branch of four conditionals whose first branch is a
   // catalogued slot literal. Both branches share the phrase the slot-literal
   // allowlist is keyed on, so both capture and both want the same name; the
@@ -2495,40 +2613,6 @@ const NEW_PROMPT_ASSIGNMENTS = [
     },
   },
   // 2.1.169
-  {
-    // 2.1.169 grew the /schedule prompt from 15 interpolation sites to 34, which
-    // dropped it below the fuzzy-match threshold so it extracts anonymous and the
-    // opus-4-8/4-7 override stops binding. The 34 sites still dedupe to the SAME
-    // 15 underlying identifiers (identifierMap is keyed by unique-identifier index
-    // 0–14, not by site), and every index keeps its .168 first-appearance order
-    // and meaning (0 one-off gate … 7 NEW_ENVIRONMENT_OBJECT with .name/.environment_id
-    // … 8 USER_TIMEZONE … 14 USER_REQUEST at the closing "The user said:"). So the
-    // .168 identifierMap carries over verbatim — the override's ${VAR}s re-bind 1:1.
-    matcher: t =>
-      t.includes('# Schedule Cloud Agents') &&
-      t.includes('each routine spawns a fully isolated cloud session'),
-    name: 'Agent Prompt: /schedule slash command',
-    id: 'agent-prompt-schedule-slash-command',
-    description:
-      'Guides the user through scheduling, updating, listing, or running remote Claude Code agents on cron triggers via the Anthropic cloud API',
-    identifierMap: {
-      0: 'ONE_OFF_ENABLED_FN',
-      1: 'ASK_USER_QUESTION_TOOL_NAME',
-      2: 'ADDITIONAL_INFO_BLOCK',
-      3: 'REMOTE_TRIGGER_TOOL_NAME',
-      4: 'DEFAULT_GIT_REPO_URL',
-      5: 'MCP_CONNECTORS_LIST',
-      6: 'ENVIRONMENTS_LIST',
-      7: 'NEW_ENVIRONMENT_OBJECT',
-      8: 'USER_TIMEZONE',
-      9: 'NOW_LOCAL_TIME',
-      10: 'NOW_UTC_ISO',
-      11: 'IS_GITHUB_REMINDER_ENABLED',
-      12: 'IS_TRUTHY_FN',
-      13: 'CHECK_FEATURE_FLAG_FN',
-      14: 'USER_REQUEST',
-    },
-  },
   {
     // 2.1.169 restructured "Communicating with the user" enough to drop below
     // the fuzzy-match threshold (it gained a `${cond?…:…}` conditional opener),

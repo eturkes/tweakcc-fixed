@@ -7,6 +7,7 @@ import {
   normalizeLineEndings,
   substitutePlaceholders,
 } from '../systemReminderSync';
+import { literalAnchored } from '../literalAnchoredSearch';
 import { showDiff } from './index';
 
 export interface ReminderApplyResult {
@@ -52,7 +53,7 @@ const findAndReplace = (
   patchName: string,
   idempotencyCheck?: (content: string) => boolean
 ): string | null => {
-  const match = content.match(pattern);
+  const match = literalAnchored.match(content, pattern);
   if (!match || match.index === undefined) {
     if (idempotencyCheck && idempotencyCheck(content)) return content;
     console.error(`patch: reminder ${patchName}: failed to find anchor`);
@@ -2043,20 +2044,42 @@ const LOCAL_CMD_CAVEAT_INJECTION: ReminderInjection = {
       return null;
     }
     const tag = key[1].replace(/\$/g, '\\$');
+    // Method 1 (2.1.331+): string-valued props such as `rowSource:"harness",`
+    // precede `content:`; they are captured and re-emitted. Method 2 is the
+    // pre-2.1.331 `X({content:…,isMeta:!0})` shape.
+    const methods = [
+      new RegExp(
+        '([$\\w]+)\\(\\{((?:[$\\w]+:"[^"`]*",)+)content:`<\\$\\{(' +
+          tag +
+          ')\\}>[^`]*?<\\/\\$\\{\\3\\}>`,isMeta:!0\\}\\)'
+      ),
+      new RegExp(
+        '([$\\w]+)\\(\\{()content:`<\\$\\{(' +
+          tag +
+          ')\\}>[^`]*?<\\/\\$\\{\\3\\}>`,isMeta:!0\\}\\)'
+      ),
+    ];
+    const pattern =
+      methods.find(re => literalAnchored.match(content, re)) ?? methods[0];
+    // A suppressed caveat leaves no `<${TAG}>` template behind; seeing the
+    // empty harness emit instead means this patch already ran.
+    const alreadySuppressed = (c: string) =>
+      isSuppressed &&
+      !c.includes('content:`<${' + key[1] + '}>') &&
+      /function [$\w]+\(\)\{return [$\w]+\(\{rowSource:"harness",content:"",isMeta:!0\}\)\}/.test(
+        c
+      );
     return findAndReplace(
       content,
-      new RegExp(
-        '([$\\w]+)\\(\\{content:`<\\$\\{(' +
-          tag +
-          ')\\}>[^`]*?<\\/\\$\\{\\2\\}>`,isMeta:!0\\}\\)'
-      ),
+      pattern,
       m => {
-        const [, j6Name, tagVar] = m;
-        if (isSuppressed) return `${j6Name}({content:"",isMeta:!0})`;
+        const [, j6Name, preProps, tagVar] = m;
+        if (isSuppressed) return `${j6Name}({${preProps}content:"",isMeta:!0})`;
         const innerBody = body.replace(/\$\{Gq_\}/g, `\${${tagVar}}`);
-        return `${j6Name}({content:\`<\${${tagVar}}>${innerBody}</\${${tagVar}}>\`,isMeta:!0})`;
+        return `${j6Name}({${preProps}content:\`<\${${tagVar}}>${innerBody}</\${${tagVar}}>\`,isMeta:!0})`;
       },
-      'local-command-caveat'
+      'local-command-caveat',
+      alreadySuppressed
     );
   },
 };
@@ -2680,25 +2703,63 @@ const NESTED_MEMORY_INJECTION: ReminderInjection = {
     'Loads a referenced memory file into context. Conditional. Empty .md body = nested memory invisible.',
   placeholders: {
     memory_path: '${H.content.path}',
+    memory_worktree_note: '${H.worktreeNote}',
     memory_content: '${H.content.content}',
   },
-  defaultBody: 'Contents of {{memory_path}}:\n\n{{memory_content}}',
+  defaultBody:
+    'Contents of {{memory_path}}{{memory_worktree_note}}:\n\n{{memory_content}}',
   apply(content, body, isSuppressed) {
     // 2.1.304+ spreads a replacement content for unverified memories after
     // isMeta (optional group); it is re-emitted so that arm stays pristine.
     // 2.1.308+ wraps the literal in a one-arg helper call (optional group),
     // kept around the overridden body.
+    // 2.1.332+ interpolates a `replacesPath` ternary holding a nested template
+    // after the path; {{memory_worktree_note}} re-emits it (empty on older
+    // builds), and a body that lacks it gets it right after the path.
+    const tpl =
+      '`((?:[^`\\\\$]|\\\\.|\\$(?!\\{)|\\$\\{(?:[^{}`]|`(?:[^`\\\\]|\\\\.)*`)*\\})*)`';
+    const shape = new RegExp(
+      `nested_memory:\\(([$\\w]+)\\)=>([$\\w]+)\\(\\[([$\\w]+)\\(\\{content:(?:([$\\w]+)\\(${tpl}\\)|${tpl}),isMeta:!0(,\\.\\.\\.\\1\\.content\\.unverified&&\\{content:[$\\w]+\\(\\[\\1\\.content\\]\\)\\})?\\}\\)\\]\\)`
+    );
     return findAndReplace(
       content,
-      /nested_memory:\(([$\w]+)\)=>([$\w]+)\(\[([$\w]+)\(\{content:(?:([$\w]+)\(`(?:[^`\\]|\\.)*`\)|`(?:[^`\\]|\\.)*`),isMeta:!0(,\.\.\.\1\.content\.unverified&&\{content:[$\w]+\(\[\1\.content\]\)\})?\}\)\]\)/,
+      shape,
       m => {
-        const [, hParam, o5Name, j6Name, wrapper, unverifiedSpread = ''] = m;
+        const [
+          ,
+          hParam,
+          o5Name,
+          j6Name,
+          wrapper,
+          wrappedTpl,
+          plainTpl,
+          unverifiedSpread = '',
+        ] = m;
         if (isSuppressed) return `nested_memory:(${hParam})=>[]`;
-        const bodyForBuild = body
-          .replace(/\$\{H\.content\.path\}/g, `\${${hParam}.content.path}`)
+        const replacesRef = new RegExp(
+          `(?:^|[^$\\w.])${hParam.replace(/\$/g, '\\$')}\\.replacesPath(?![$\\w])`
+        );
+        const note = interpolations(wrappedTpl ?? plainTpl ?? '').find(x =>
+          replacesRef.test(x)
+        );
+        const noteExpr = note === undefined ? '' : `\${${note}}`;
+        const withNote =
+          body.includes('${H.worktreeNote}') ||
+          !body.includes('${H.content.path}')
+            ? body
+            : body.replace(
+                '${H.content.path}',
+                () => '${H.content.path}${H.worktreeNote}'
+              );
+        const bodyForBuild = withNote
+          .replace(/\$\{H\.worktreeNote\}/g, () => noteExpr)
+          .replace(
+            /\$\{H\.content\.path\}/g,
+            () => `\${${hParam}.content.path}`
+          )
           .replace(
             /\$\{H\.content\.content\}/g,
-            `\${${hParam}.content.content}`
+            () => `\${${hParam}.content.content}`
           );
         const literal = `\`${bodyForBuild}\``;
         const contentExpr = wrapper ? `${wrapper}(${literal})` : literal;

@@ -1,5 +1,6 @@
 import * as acorn from 'acorn';
 import { escapeIdent } from '.';
+import { debug } from '../utils';
 
 const TWEAKCC_MODULE_MARK = '/*@@TWEAKCC_MODULE:';
 
@@ -82,7 +83,7 @@ export const getModuleLoaderFunction = (
     return shortest;
   }
 
-  console.log(
+  debug(
     'patch: getModuleLoaderFunction: failed to find module loader function'
   );
   return undefined;
@@ -101,9 +102,7 @@ export const getReactModuleNameNonBun = (
     /var ([$\w]+)=[$\w]+\((?:\([$\w]+\)=>|function\([$\w]+\))\{var [$\w]+=Symbol\.for\("react\.(transitional\.)?element"\)/;
   const match = fileContents.match(pattern);
   if (!match) {
-    console.log(
-      'patch: getReactModuleNameNonBun: failed to find React module name'
-    );
+    debug('patch: getReactModuleNameNonBun: failed to find React module name');
     return undefined;
   }
   return match[1];
@@ -130,7 +129,7 @@ export const getReactModuleFunctionBun = (
 ): string | undefined => {
   const reactModuleNameNonBun = getReactModuleNameNonBun(fileContents);
   if (!reactModuleNameNonBun) {
-    console.log(
+    debug(
       '^ patch: getReactModuleFunctionBun: failed to find React module name (Bun)'
     );
     return undefined;
@@ -143,7 +142,7 @@ export const getReactModuleFunctionBun = (
   );
   const match = fileContents.match(pattern);
   if (!match) {
-    console.log(
+    debug(
       `patch: getReactModuleFunctionBun: failed to find React module function (Bun) (reactModuleNameNonBun=${reactModuleNameNonBun})`
     );
     return undefined;
@@ -168,7 +167,7 @@ export const getReactVar = (fileContents: string): string | undefined => {
 
   const moduleLoader = getModuleLoaderFunction(fileContents);
   if (!moduleLoader) {
-    console.log('^ patch: getReactVar: failed to find moduleLoader');
+    debug('^ patch: getReactVar: failed to find moduleLoader');
     reactVarCache = undefined;
     return undefined;
   }
@@ -176,7 +175,7 @@ export const getReactVar = (fileContents: string): string | undefined => {
   // Try non-bun first (reactModuleNameNonBun)
   const reactModuleVarNonBun = getReactModuleNameNonBun(fileContents);
   if (!reactModuleVarNonBun) {
-    console.log('^ patch: getReactVar: failed to find reactModuleVarNonBun');
+    debug('^ patch: getReactVar: failed to find reactModuleVarNonBun');
     reactVarCache = undefined;
     return undefined;
   }
@@ -196,7 +195,7 @@ export const getReactVar = (fileContents: string): string | undefined => {
   // If reactModuleNameNonBun fails, try reactModuleFunctionBun
   const reactModuleFunctionBun = getReactModuleFunctionBun(fileContents);
   if (!reactModuleFunctionBun) {
-    console.log('^ patch: getReactVar: failed to find reactModuleFunctionBun');
+    debug('^ patch: getReactVar: failed to find reactModuleFunctionBun');
     reactVarCache = undefined;
     return undefined;
   }
@@ -207,7 +206,7 @@ export const getReactVar = (fileContents: string): string | undefined => {
   );
   const bunMatch = fileContents.match(bunPattern);
   if (!bunMatch) {
-    console.log(
+    debug(
       `patch: getReactVar: failed to find bunPattern (moduleLoader=${moduleLoader}, reactModuleVarNonBun=${reactModuleVarNonBun}, reactModuleFunctionBun=${reactModuleFunctionBun})`
     );
     reactVarCache = undefined;
@@ -323,7 +322,19 @@ export const clearCaches = (): void => {
 export const findTextComponentDefinition = (
   fileContents: string
 ): { name: string; index: number } | undefined => {
-  // Method 1 (CC 2.1.204+): the Ink Text component is now React-Compiler
+  // Method 1 (CC 2.1.331+): the themed Text is an un-memoized inner function
+  // that destructures only the theme props, wrapped by a component factory;
+  // callers use the wrapper binding:
+  //   function uN(h){"use no memo";let{color:b,backgroundColor:v,dimColor:R}=h;
+  //   ...return Pu(h,...)}var n=Xy(uN);
+  const wrappedTextPattern =
+    /[;}]function ([$\w]+)\([$\w]+\)\{(?:"use no memo";)?let\{color:[$\w]+,backgroundColor:[$\w]+,dimColor:[$\w]+\}=[$\w]+;[^]{0,400}?\}var ([$\w]+)=[$\w.]+\(\1\)[;,]/;
+  const wrappedMatch = fileContents.match(wrappedTextPattern);
+  if (wrappedMatch && wrappedMatch.index !== undefined) {
+    return { name: wrappedMatch[2], index: wrappedMatch.index + 1 };
+  }
+
+  // Method 2 (CC 2.1.204+): the Ink Text component is now React-Compiler
   // memoized, so the color/backgroundColor/dimColor/bold props are destructured
   // out of the body AFTER a memo-cache guard rather than in the params:
   //   function h(P){let $=X.c(31),...;if($[0]!==P)({color:A,backgroundColor:B,
@@ -336,7 +347,7 @@ export const findTextComponentDefinition = (
     return { name: memoMatch[1], index: memoMatch.index };
   }
 
-  // Method 2 (CC <= 2.1.202): the minified Text component destructures its props
+  // Method 3 (CC <= 2.1.202): the minified Text component destructures its props
   // directly in the signature:
   //   function X({color:A,backgroundColor:B,dimColor:C=!1,bold:D=!1,...})
   const textComponentPattern =
