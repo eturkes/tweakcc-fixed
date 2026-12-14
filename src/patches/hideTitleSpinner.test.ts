@@ -160,3 +160,84 @@ describe('writeHideTitleSpinner on the CC 2.1.328 title', () => {
     errSpy.mockRestore();
   });
 });
+
+// CC 2.1.336, verbatim: the title mark = a built-in plugin's ui.title answer,
+// + the session view's call site, reduced to the status it hands the title.
+const FIXTURE_336 =
+  'var c=["\\u25D0","\\u25D1"],x=["\\u2733"],k=[">"],I=["*"];function m(t){if(t.showsStatus)return{text:t.text};let n=t.status==="busy"&&!t.isMultiplexed,o=t.isAsciiOnly?k:c,i=t.isAsciiOnly?I:x;return{text:t.text,marks:n?o:i}}' +
+  'function rle(Co,gn,Wn,Qr,de){let qt=[],Cn=Co==="idle"&&gn?"shell":Co,rn;let bs;if(qt[40]!==Wn||qt[41]!==Co||qt[42]!==Qr||qt[43]!==de)bs=e(Qae,{titles:de,status:Co,showsStatus:Qr,isAskedForProgress:Wn}),qt[40]=Wn,qt[41]=Co,qt[42]=Qr,qt[43]=de,qt[44]=bs;else bs=qt[44];return bs}';
+
+interface Asked {
+  status: string;
+  ascii?: boolean;
+  mux?: boolean;
+  showsStatus?: boolean;
+}
+
+// The plugin's answer, rendered as the title component does: first mark +
+// space + text, no mark → the text alone.
+const render336 = (src: string, a: Asked): string => {
+  const m = new Function(`${src};return m;`)();
+  const answer = m({
+    text: 'agents',
+    status: a.status,
+    showsStatus: !!a.showsStatus,
+    isAsciiOnly: !!a.ascii,
+    isMultiplexed: !!a.mux,
+  }) as { text: string; marks?: string[] };
+  const mark = answer.marks?.[0];
+  return mark === undefined ? answer.text : `${mark} ${answer.text}`;
+};
+
+// The status the session view hands the title component.
+const titleStatus = (src: string, status: string, shell: boolean): string =>
+  new Function('e,Qae', `${src};return rle;`)(
+    (_c: unknown, p: { status: string }) => p.status,
+    {}
+  )(status, shell, 0, 0, 0);
+
+describe('writeHideTitleSpinner on the CC 2.1.336 title-mark plugin', () => {
+  const patched = writeHideTitleSpinner(FIXTURE_336)!;
+
+  it('busy or a background shell → bare title where stock shows a mark', () => {
+    expect(render336(FIXTURE_336, { status: 'busy' })).toBe('◐ agents');
+    expect(render336(FIXTURE_336, { status: 'busy', ascii: true })).toBe(
+      '> agents'
+    );
+    for (const a of [{}, { ascii: true }, { mux: true }])
+      expect(render336(patched, { status: 'busy', ...a })).toBe('agents');
+    expect(render336(patched, { status: 'shell' })).toBe('agents');
+  });
+
+  it('at rest + showsStatus match stock', () => {
+    const same: Asked[] = [
+      { status: 'idle' },
+      { status: 'waiting' },
+      { status: 'idle', ascii: true },
+      { status: 'busy', mux: true },
+      { status: 'busy', showsStatus: true },
+    ];
+    for (const a of same.slice(0, 3))
+      expect(render336(patched, a)).toBe(render336(FIXTURE_336, a));
+    expect(render336(patched, { status: 'idle' })).toBe('✳ agents');
+    expect(render336(patched, { status: 'idle', ascii: true })).toBe(
+      '* agents'
+    );
+    expect(render336(FIXTURE_336, same[3])).toBe('✳ agents');
+    expect(render336(patched, same[4])).toBe('agents');
+  });
+
+  it('hands the title the shell-aware status + refuses a second pass', () => {
+    expect(titleStatus(FIXTURE_336, 'idle', true)).toBe('idle');
+    expect(titleStatus(patched, 'idle', true)).toBe('shell');
+    expect(titleStatus(patched, 'busy', false)).toBe('busy');
+    expect(titleStatus(patched, 'idle', false)).toBe('idle');
+    expect(titleStatus(patched, 'waiting', true)).toBe('waiting');
+    const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect(writeHideTitleSpinner(patched)).toBeNull();
+    expect(
+      writeHideTitleSpinner(FIXTURE_336.replace('"shell"', '"sh"'))
+    ).toBeNull();
+    errSpy.mockRestore();
+  });
+});
