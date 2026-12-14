@@ -814,5 +814,24 @@
     "promptId": "tool-result-computer-use-access-request-unanswered",
     "text": "what you wanted to walk them through",
     "verdict": "catalogue"
+  },
+  "ffddab6643cb6fa7": {
+    "builder": "mXe",
+    "note": "Label passed as mXe's second argument by k_i @16454576 ($.turn.background): `${plugin}: $.turn.background` names the calling plugin and API in the turn errors (tool-result-plugin-turn-abort-no-turn-running-asked, …-running-turn-hook-ends-turn-turn). Labels the caller; nothing to override.",
+    "param": "n",
+    "promptId": "tool-result-plugin-turn-abort-no-turn-running-asked",
+    "promptIds": [
+      "tool-result-plugin-turn-abort-running-turn-hook-ends-turn-turn"
+    ],
+    "text": "${}: $.turn.background",
+    "verdict": "glue"
+  },
+  "0cadc63328d73336": {
+    "promptId": "tool-result-file-read-saved-session-other-org-retention",
+    "builder": "C",
+    "param": "e",
+    "text": "This session wasn't opened. Nothing of it was sent, and it is still on this computer.",
+    "verdict": "off-route",
+    "why": "Det(n) passes this default lead to C only when Jdn gets no lead of its own: the claude --desktop launch refusal (stderr) and the resume refusals (shown to the user). The Read-tool path passes its own lead, catalogued as tool-result-permission-deny-saved-session-not-read, so this one never reaches the model; its ui cache verdict stands."
   }
 }

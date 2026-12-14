@@ -57,6 +57,11 @@ const fixture330 = fixture326.replace(
   '[el(Icon,{effort:void 0})," ",`Effort not supported${hidden?" here":""}`'
 );
 
+const fixture336 = fixture330.replace(
+  '[el(Icon,{effort:void 0})," ",`Effort not supported${hidden?" here":""}`',
+  '[el(Icon,{effort:level})," ",reason??`Effort not supported${hidden?" here":""}`'
+);
+
 function harness(source = fixture) {
   const context = vm.createContext({
     available: [] as { value: string; disabled?: boolean }[],
@@ -262,6 +267,50 @@ describe('effort router model aliases', () => {
     context.focused = 'opus';
     expect(vm.runInContext('display().children', context)).toBe('manual');
     expect(writeComplexityRouterModels(result)).toBe(result);
+  });
+
+  it('shows automatic effort with the CC 2.1.336 reason-override label', () => {
+    expect(fixture336).toContain(
+      '[el(Icon,{effort:level})," ",reason??`Effort not supported'
+    );
+    const { context, result } = harness(fixture336);
+    expect(result).toContain('" ",reason??`Effort not supported');
+    context.level = undefined;
+    expect(vm.runInContext('display().children', context)).toMatchObject({
+      color: 'subtle',
+      children: 'Automatic effort · currently high',
+    });
+    context.focused = 'opus';
+    expect(vm.runInContext('display().children', context)).toBe('manual');
+    expect(writeComplexityRouterModels(result)).toBe(result);
+  });
+
+  it('shows the model-mix locked effort on a router row on CC 2.1.336', () => {
+    const { context, result } = harness(fixture336);
+    expect(result).toContain(
+      '(focused==="opusrouter"||focused==="fablerouter")&&level===void 0?'
+    );
+    context.level = 'medium';
+    context.reason = 'Effort is fixed on Balanced';
+    context.supported = false;
+    expect(vm.runInContext('display().children', context)).toMatchObject({
+      dimColor: true,
+      children: [{ effort: 'medium' }, ' ', 'Effort is fixed on Balanced'],
+    });
+    context.level = undefined;
+    expect(vm.runInContext('display().children', context)).toMatchObject({
+      children: 'Automatic effort · currently high',
+    });
+  });
+
+  it('refuses a locked effort label that is not in the picker effort display', () => {
+    const label =
+      /el\(Text,\{dimColor:!0,children:\[el\(Icon,\{effort:level\}\)," ",reason\?\?`Effort not supported\$\{hidden\?" here":""\}`\]\}\)/;
+    expect(fixture336).toMatch(label);
+    const moved =
+      'function elsewhere(){return el(Text,{dimColor:!0,children:[el(Icon,{effort:level})," ",reason??`Effort not supported`]})}' +
+      fixture336.replace(label, 'null');
+    expect(writeComplexityRouterModels(moved)).toBeNull();
   });
 
   it('does not confuse runtime getter comparisons with alias installation', () => {
