@@ -199,6 +199,7 @@ export interface MiscConfig {
   unlimitedInstructionSize: boolean;
   codeModeViaGateway: boolean;
   codeModeQuestionClock: boolean;
+  codeModeFileWatchdog: boolean;
   skipSkillShellValidation: boolean;
   shimmer: ShimmerConfig;
   webFetchUserAgent: string | null;

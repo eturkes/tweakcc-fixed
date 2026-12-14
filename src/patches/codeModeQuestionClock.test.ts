@@ -70,11 +70,35 @@ describe('writeCodeModeQuestionClock', () => {
 
   it('wraps dialogs in the async lane and makes the left-running timer holdable', () => {
     expect(patched).toBe(
-      EXCERPT.replace('&&m==="classic"', '').replace(
-        'N=Ot(Ii,()=>{an=!0,Et?.()},Pwe)',
-        'N=(ve=fo(Ii,()=>{an=!0,Et?.()},Pwe)).clear'
-      )
+      EXCERPT.replace('&&m==="classic"', '')
+        .replace('(h==="bypassPermissions"||to(h))&&!g', '!1')
+        .replace(
+          'N=Ot(Ii,()=>{an=!0,Et?.()},Pwe)',
+          'N=(ve=fo(Ii,()=>{an=!0,Et?.()},Pwe)).clear'
+        )
     );
+  });
+
+  it('holds the clock for a permission prompt in bypass mode too', () => {
+    // tt(leftToPerson) as the runner defines it, with the clock set.
+    const holdOf = (src: string) => {
+      const start = src.indexOf('tt=(g)=>');
+      const body = src.slice(start, src.indexOf(',ot=', start));
+      return new Function(
+        'X',
+        'to',
+        'e',
+        `let pe=!1,ve={hold:()=>'held'};const ${body};return tt;`
+      )(
+        () => ({ mode: 'bypassPermissions' }),
+        () => false,
+        {}
+      ) as (g: boolean) => unknown;
+    };
+    expect(holdOf(EXCERPT)(true)).toBe('held');
+    expect(holdOf(EXCERPT)(false)).not.toBe('held');
+    expect(holdOf(patched)(true)).toBe('held');
+    expect(holdOf(patched)(false)).toBe('held');
   });
 
   it('lets an open question hold the left-running timer', () => {

@@ -136,6 +136,7 @@ export function MiscView({ onSubmit }: MiscViewProps) {
     unlimitedInstructionSize: false,
     codeModeViaGateway: false,
     codeModeQuestionClock: false,
+    codeModeFileWatchdog: false,
     skipSkillShellValidation: false,
     shimmer: { ...DEFAULT_SETTINGS.misc.shimmer },
     webFetchUserAgent: null as string | null,
@@ -1086,13 +1087,27 @@ export function MiscView({ onSubmit }: MiscViewProps) {
         id: 'codeModeQuestionClock',
         title: 'Code Mode questions pause the script clock',
         description:
-          "Code Mode stops a background script after 2 hours, and the work it left running after another 2. Time at one of Claude's questions counts there, so a question left open that long closes and reads to Claude as a refusal. With this on, an open question pauses both clocks.",
+          "Code Mode stops a background script after 2 hours, and the work it left running after another 2. Time at one of Claude's questions or at a permission prompt counts there, so one left open that long closes and reads to Claude as a refusal. With this on, an open question or prompt pauses both clocks.",
         getValue: () => settings.misc?.codeModeQuestionClock ?? false,
         toggle: () => {
           updateSettings(settings => {
             ensureMisc();
             settings.misc!.codeModeQuestionClock =
               !settings.misc!.codeModeQuestionClock;
+          });
+        },
+      },
+      {
+        id: 'codeModeFileWatchdog',
+        title: 'Code Mode waits 5 minutes for a file tool',
+        description:
+          'Code Mode stops a script when one of its Read, Write, Edit, Glob or Grep calls takes over 20 seconds, as if the call had hung. With this on, it waits up to 5 minutes, as Claude Code 2.1.340 does.',
+        getValue: () => settings.misc?.codeModeFileWatchdog ?? false,
+        toggle: () => {
+          updateSettings(settings => {
+            ensureMisc();
+            settings.misc!.codeModeFileWatchdog =
+              !settings.misc!.codeModeFileWatchdog;
           });
         },
       },

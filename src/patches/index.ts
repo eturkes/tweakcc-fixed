@@ -156,6 +156,7 @@ import { writeDisableCtrlZSuspend } from './disableCtrlZSuspend';
 import { writeUnlimitedInstructionSize } from './unlimitedInstructionSize';
 import { writeCodeModeViaGateway } from './codeModeViaGateway';
 import { writeCodeModeQuestionClock } from './codeModeQuestionClock';
+import { writeCodeModeFileWatchdog } from './codeModeFileWatchdog';
 import { writeSkipSkillShellValidation } from './skipSkillShellValidation';
 import { isShimmerCustomized, writeShimmerStyle } from './shimmerStyle';
 import { writeWebFetchUserAgent } from './webFetchUserAgent';
@@ -376,7 +377,14 @@ const PATCH_DEFINITIONS = [
     name: 'Code Mode questions pause the script clock',
     group: PatchGroup.MISC_CONFIGURABLE,
     description:
-      "Code Mode: a background script's open question (AskUserQuestion) pauses the 2-hour limits on the script and on work it left running, so the question waits for an answer instead of closing as a refusal",
+      "Code Mode: a background script's open question (AskUserQuestion) or permission prompt pauses the 2-hour limits on the script and on work it left running, so it waits for an answer instead of closing as a refusal",
+  },
+  {
+    id: 'code-mode-file-watchdog',
+    name: 'Code Mode waits 5 minutes for a file tool',
+    group: PatchGroup.MISC_CONFIGURABLE,
+    description:
+      'Code Mode: a Read, Write, Edit, Glob or Grep call in a script may take up to 5 minutes instead of 20 seconds before the script is stopped as hung (as in CC 2.1.340)',
   },
   {
     id: 'skip-skill-shell-validation',
@@ -1681,6 +1689,10 @@ export const applyCustomization = async (
     'code-mode-question-clock': {
       fn: c => writeCodeModeQuestionClock(c),
       condition: !!config.settings.misc?.codeModeQuestionClock,
+    },
+    'code-mode-file-watchdog': {
+      fn: c => writeCodeModeFileWatchdog(c),
+      condition: !!config.settings.misc?.codeModeFileWatchdog,
     },
     'skip-skill-shell-validation': {
       fn: c => writeSkipSkillShellValidation(c),

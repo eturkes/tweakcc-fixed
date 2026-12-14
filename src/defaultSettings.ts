@@ -772,6 +772,7 @@ export const DEFAULT_SETTINGS: Settings = {
     unlimitedInstructionSize: false,
     codeModeViaGateway: false,
     codeModeQuestionClock: false,
+    codeModeFileWatchdog: false,
     skipSkillShellValidation: false,
     shimmer: { enabled: true, stepMs: null, width: null },
     webFetchUserAgent: null,
