@@ -155,6 +155,7 @@ import { writeTmuxGraphicsPassthrough } from './tmuxGraphicsPassthrough';
 import { writeDisableCtrlZSuspend } from './disableCtrlZSuspend';
 import { writeUnlimitedInstructionSize } from './unlimitedInstructionSize';
 import { writeCodeModeViaGateway } from './codeModeViaGateway';
+import { writeCodeModeQuestionClock } from './codeModeQuestionClock';
 import { writeSkipSkillShellValidation } from './skipSkillShellValidation';
 import { isShimmerCustomized, writeShimmerStyle } from './shimmerStyle';
 import { writeWebFetchUserAgent } from './webFetchUserAgent';
@@ -369,6 +370,13 @@ const PATCH_DEFINITIONS = [
     group: PatchGroup.MISC_CONFIGURABLE,
     description:
       'Code Mode (experimental) also starts when ANTHROPIC_BASE_URL points at a gateway or proxy (interactive sessions)',
+  },
+  {
+    id: 'code-mode-question-clock',
+    name: 'Code Mode questions pause the script clock',
+    group: PatchGroup.MISC_CONFIGURABLE,
+    description:
+      "Code Mode: a background script's open question (AskUserQuestion) pauses the 2-hour limits on the script and on work it left running, so the question waits for an answer instead of closing as a refusal",
   },
   {
     id: 'skip-skill-shell-validation',
@@ -1669,6 +1677,10 @@ export const applyCustomization = async (
     'code-mode-via-gateway': {
       fn: c => writeCodeModeViaGateway(c),
       condition: !!config.settings.misc?.codeModeViaGateway,
+    },
+    'code-mode-question-clock': {
+      fn: c => writeCodeModeQuestionClock(c),
+      condition: !!config.settings.misc?.codeModeQuestionClock,
     },
     'skip-skill-shell-validation': {
       fn: c => writeSkipSkillShellValidation(c),

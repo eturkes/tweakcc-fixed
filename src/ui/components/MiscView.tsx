@@ -135,6 +135,7 @@ export function MiscView({ onSubmit }: MiscViewProps) {
     disableCtrlZSuspend: false,
     unlimitedInstructionSize: false,
     codeModeViaGateway: false,
+    codeModeQuestionClock: false,
     skipSkillShellValidation: false,
     shimmer: { ...DEFAULT_SETTINGS.misc.shimmer },
     webFetchUserAgent: null as string | null,
@@ -1078,6 +1079,20 @@ export function MiscView({ onSubmit }: MiscViewProps) {
             ensureMisc();
             settings.misc!.codeModeViaGateway =
               !settings.misc!.codeModeViaGateway;
+          });
+        },
+      },
+      {
+        id: 'codeModeQuestionClock',
+        title: 'Code Mode questions pause the script clock',
+        description:
+          "Code Mode stops a background script after 2 hours, and the work it left running after another 2. Time at one of Claude's questions counts there, so a question left open that long closes and reads to Claude as a refusal. With this on, an open question pauses both clocks.",
+        getValue: () => settings.misc?.codeModeQuestionClock ?? false,
+        toggle: () => {
+          updateSettings(settings => {
+            ensureMisc();
+            settings.misc!.codeModeQuestionClock =
+              !settings.misc!.codeModeQuestionClock;
           });
         },
       },

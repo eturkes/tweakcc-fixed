@@ -771,6 +771,7 @@ export const DEFAULT_SETTINGS: Settings = {
     disableCtrlZSuspend: false,
     unlimitedInstructionSize: false,
     codeModeViaGateway: false,
+    codeModeQuestionClock: false,
     skipSkillShellValidation: false,
     shimmer: { enabled: true, stepMs: null, width: null },
     webFetchUserAgent: null,

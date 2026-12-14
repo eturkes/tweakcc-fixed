@@ -66,6 +66,7 @@ import { writeTmuxGraphicsPassthrough } from './tmuxGraphicsPassthrough';
 import { writeDisableCtrlZSuspend } from './disableCtrlZSuspend';
 import { writeUnlimitedInstructionSize } from './unlimitedInstructionSize';
 import { writeCodeModeViaGateway } from './codeModeViaGateway';
+import { writeCodeModeQuestionClock } from './codeModeQuestionClock';
 import { writeSkipSkillShellValidation } from './skipSkillShellValidation';
 import { writeShimmerStyle } from './shimmerStyle';
 import { writeWebFetchUserAgent } from './webFetchUserAgent';
@@ -351,6 +352,7 @@ const INVOCATIONS: Record<PatchId, (src: string) => string | null> = {
   'disable-ctrl-z': c => writeDisableCtrlZSuspend(c),
   'unlimited-instruction-size': c => writeUnlimitedInstructionSize(c),
   'code-mode-via-gateway': c => writeCodeModeViaGateway(c),
+  'code-mode-question-clock': c => writeCodeModeQuestionClock(c),
   'skip-skill-shell-validation': c => writeSkipSkillShellValidation(c),
   'shimmer-style': c =>
     writeShimmerStyle(c, { enabled: false, stepMs: 100, width: 5 }),

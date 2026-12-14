@@ -198,6 +198,7 @@ export interface MiscConfig {
   disableCtrlZSuspend: boolean;
   unlimitedInstructionSize: boolean;
   codeModeViaGateway: boolean;
+  codeModeQuestionClock: boolean;
   skipSkillShellValidation: boolean;
   shimmer: ShimmerConfig;
   webFetchUserAgent: string | null;
