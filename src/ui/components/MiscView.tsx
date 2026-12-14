@@ -137,6 +137,8 @@ export function MiscView({ onSubmit }: MiscViewProps) {
     codeModeViaGateway: false,
     codeModeQuestionClock: false,
     codeModeFileWatchdog: false,
+    killedCommandIsError: false,
+    compactNamesLoadedTools: false,
     skipSkillShellValidation: false,
     shimmer: { ...DEFAULT_SETTINGS.misc.shimmer },
     webFetchUserAgent: null as string | null,
@@ -1108,6 +1110,34 @@ export function MiscView({ onSubmit }: MiscViewProps) {
             ensureMisc();
             settings.misc!.codeModeFileWatchdog =
               !settings.misc!.codeModeFileWatchdog;
+          });
+        },
+      },
+      {
+        id: 'killedCommandIsError',
+        title: 'A killed shell command is an error',
+        description:
+          'When the shell of a Bash call is killed by a signal (an out-of-memory kill, kill -9), Claude Code still reads exit code 1 by the command: a killed grep reads as "No matches found" and a killed diff as "Files differ", with no error. With this on, such a call is an error that says the shell was killed, as in Claude Code 2.1.340.',
+        getValue: () => settings.misc?.killedCommandIsError ?? false,
+        toggle: () => {
+          updateSettings(settings => {
+            ensureMisc();
+            settings.misc!.killedCommandIsError =
+              !settings.misc!.killedCommandIsError;
+          });
+        },
+      },
+      {
+        id: 'compactNamesLoadedTools',
+        title: 'Compaction names the tools loaded before it',
+        description:
+          'A compaction drops the schemas of the MCP and other deferred tools that Claude had loaded, and the notice that names them so Claude loads them again is behind a feature flag that is off with feature flags off. With this on, the notice always comes, as in Claude Code 2.1.337.',
+        getValue: () => settings.misc?.compactNamesLoadedTools ?? false,
+        toggle: () => {
+          updateSettings(settings => {
+            ensureMisc();
+            settings.misc!.compactNamesLoadedTools =
+              !settings.misc!.compactNamesLoadedTools;
           });
         },
       },

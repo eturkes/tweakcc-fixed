@@ -157,6 +157,8 @@ import { writeUnlimitedInstructionSize } from './unlimitedInstructionSize';
 import { writeCodeModeViaGateway } from './codeModeViaGateway';
 import { writeCodeModeQuestionClock } from './codeModeQuestionClock';
 import { writeCodeModeFileWatchdog } from './codeModeFileWatchdog';
+import { writeKilledCommandIsError } from './killedCommandIsError';
+import { writeCompactNamesLoadedTools } from './compactNamesLoadedTools';
 import { writeSkipSkillShellValidation } from './skipSkillShellValidation';
 import { isShimmerCustomized, writeShimmerStyle } from './shimmerStyle';
 import { writeWebFetchUserAgent } from './webFetchUserAgent';
@@ -385,6 +387,20 @@ const PATCH_DEFINITIONS = [
     group: PatchGroup.MISC_CONFIGURABLE,
     description:
       'Code Mode: a Read, Write, Edit, Glob or Grep call in a script may take up to 5 minutes instead of 20 seconds before the script is stopped as hung (as in CC 2.1.340)',
+  },
+  {
+    id: 'killed-command-is-error',
+    name: 'A killed shell command is an error',
+    group: PatchGroup.MISC_CONFIGURABLE,
+    description:
+      'A Bash call whose shell was killed by a signal (out-of-memory kill, kill -9) reads as an error instead of grep "No matches found" or diff "Files differ" (as in CC 2.1.340)',
+  },
+  {
+    id: 'compact-names-loaded-tools',
+    name: 'Compaction names the tools loaded before it',
+    group: PatchGroup.MISC_CONFIGURABLE,
+    description:
+      'After a compaction, a notice names the deferred (MCP) tools that were loaded before it, so the model loads their schemas again before a call, also with feature flags off (as in CC 2.1.337)',
   },
   {
     id: 'skip-skill-shell-validation',
@@ -1693,6 +1709,14 @@ export const applyCustomization = async (
     'code-mode-file-watchdog': {
       fn: c => writeCodeModeFileWatchdog(c),
       condition: !!config.settings.misc?.codeModeFileWatchdog,
+    },
+    'killed-command-is-error': {
+      fn: c => writeKilledCommandIsError(c),
+      condition: !!config.settings.misc?.killedCommandIsError,
+    },
+    'compact-names-loaded-tools': {
+      fn: c => writeCompactNamesLoadedTools(c),
+      condition: !!config.settings.misc?.compactNamesLoadedTools,
     },
     'skip-skill-shell-validation': {
       fn: c => writeSkipSkillShellValidation(c),

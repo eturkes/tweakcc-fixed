@@ -68,6 +68,8 @@ import { writeUnlimitedInstructionSize } from './unlimitedInstructionSize';
 import { writeCodeModeViaGateway } from './codeModeViaGateway';
 import { writeCodeModeQuestionClock } from './codeModeQuestionClock';
 import { writeCodeModeFileWatchdog } from './codeModeFileWatchdog';
+import { writeKilledCommandIsError } from './killedCommandIsError';
+import { writeCompactNamesLoadedTools } from './compactNamesLoadedTools';
 import { writeSkipSkillShellValidation } from './skipSkillShellValidation';
 import { writeShimmerStyle } from './shimmerStyle';
 import { writeWebFetchUserAgent } from './webFetchUserAgent';
@@ -355,6 +357,8 @@ const INVOCATIONS: Record<PatchId, (src: string) => string | null> = {
   'code-mode-via-gateway': c => writeCodeModeViaGateway(c),
   'code-mode-question-clock': c => writeCodeModeQuestionClock(c),
   'code-mode-file-watchdog': c => writeCodeModeFileWatchdog(c),
+  'killed-command-is-error': c => writeKilledCommandIsError(c),
+  'compact-names-loaded-tools': c => writeCompactNamesLoadedTools(c),
   'skip-skill-shell-validation': c => writeSkipSkillShellValidation(c),
   'shimmer-style': c =>
     writeShimmerStyle(c, { enabled: false, stepMs: 100, width: 5 }),

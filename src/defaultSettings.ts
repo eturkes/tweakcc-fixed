@@ -773,6 +773,8 @@ export const DEFAULT_SETTINGS: Settings = {
     codeModeViaGateway: false,
     codeModeQuestionClock: false,
     codeModeFileWatchdog: false,
+    killedCommandIsError: false,
+    compactNamesLoadedTools: false,
     skipSkillShellValidation: false,
     shimmer: { enabled: true, stepMs: null, width: null },
     webFetchUserAgent: null,

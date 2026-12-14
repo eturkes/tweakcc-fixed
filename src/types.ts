@@ -200,6 +200,8 @@ export interface MiscConfig {
   codeModeViaGateway: boolean;
   codeModeQuestionClock: boolean;
   codeModeFileWatchdog: boolean;
+  killedCommandIsError: boolean;
+  compactNamesLoadedTools: boolean;
   skipSkillShellValidation: boolean;
   shimmer: ShimmerConfig;
   webFetchUserAgent: string | null;
