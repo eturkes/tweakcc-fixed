@@ -775,6 +775,7 @@ export const DEFAULT_SETTINGS: Settings = {
     codeModeFileWatchdog: false,
     killedCommandIsError: false,
     compactNamesLoadedTools: false,
+    teammateTaskNoticeWake: false,
     skipSkillShellValidation: false,
     shimmer: { enabled: true, stepMs: null, width: null },
     webFetchUserAgent: null,

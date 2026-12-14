@@ -70,6 +70,7 @@ import { writeCodeModeQuestionClock } from './codeModeQuestionClock';
 import { writeCodeModeFileWatchdog } from './codeModeFileWatchdog';
 import { writeKilledCommandIsError } from './killedCommandIsError';
 import { writeCompactNamesLoadedTools } from './compactNamesLoadedTools';
+import { writeTeammateTaskNoticeWake } from './teammateTaskNoticeWake';
 import { writeSkipSkillShellValidation } from './skipSkillShellValidation';
 import { writeShimmerStyle } from './shimmerStyle';
 import { writeWebFetchUserAgent } from './webFetchUserAgent';
@@ -359,6 +360,7 @@ const INVOCATIONS: Record<PatchId, (src: string) => string | null> = {
   'code-mode-file-watchdog': c => writeCodeModeFileWatchdog(c),
   'killed-command-is-error': c => writeKilledCommandIsError(c),
   'compact-names-loaded-tools': c => writeCompactNamesLoadedTools(c),
+  'teammate-task-notice-wake': c => writeTeammateTaskNoticeWake(c),
   'skip-skill-shell-validation': c => writeSkipSkillShellValidation(c),
   'shimmer-style': c =>
     writeShimmerStyle(c, { enabled: false, stepMs: 100, width: 5 }),

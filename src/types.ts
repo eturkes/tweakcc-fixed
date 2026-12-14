@@ -202,6 +202,7 @@ export interface MiscConfig {
   codeModeFileWatchdog: boolean;
   killedCommandIsError: boolean;
   compactNamesLoadedTools: boolean;
+  teammateTaskNoticeWake: boolean;
   skipSkillShellValidation: boolean;
   shimmer: ShimmerConfig;
   webFetchUserAgent: string | null;

@@ -159,6 +159,7 @@ import { writeCodeModeQuestionClock } from './codeModeQuestionClock';
 import { writeCodeModeFileWatchdog } from './codeModeFileWatchdog';
 import { writeKilledCommandIsError } from './killedCommandIsError';
 import { writeCompactNamesLoadedTools } from './compactNamesLoadedTools';
+import { writeTeammateTaskNoticeWake } from './teammateTaskNoticeWake';
 import { writeSkipSkillShellValidation } from './skipSkillShellValidation';
 import { isShimmerCustomized, writeShimmerStyle } from './shimmerStyle';
 import { writeWebFetchUserAgent } from './webFetchUserAgent';
@@ -401,6 +402,13 @@ const PATCH_DEFINITIONS = [
     group: PatchGroup.MISC_CONFIGURABLE,
     description:
       'After a compaction, a notice names the deferred (MCP) tools that were loaded before it, so the model loads their schemas again before a call, also with feature flags off (as in CC 2.1.337)',
+  },
+  {
+    id: 'teammate-task-notice-wake',
+    name: 'Idle teammates wake for their Monitor and background commands',
+    group: PatchGroup.MISC_CONFIGURABLE,
+    description:
+      'A named background agent (agent-team teammate) that waits idle on its Monitor or background command wakes when it ends: its idle wait takes the task notification queued for it (as in CC 2.1.337)',
   },
   {
     id: 'skip-skill-shell-validation',
@@ -1717,6 +1725,10 @@ export const applyCustomization = async (
     'compact-names-loaded-tools': {
       fn: c => writeCompactNamesLoadedTools(c),
       condition: !!config.settings.misc?.compactNamesLoadedTools,
+    },
+    'teammate-task-notice-wake': {
+      fn: c => writeTeammateTaskNoticeWake(c),
+      condition: !!config.settings.misc?.teammateTaskNoticeWake,
     },
     'skip-skill-shell-validation': {
       fn: c => writeSkipSkillShellValidation(c),

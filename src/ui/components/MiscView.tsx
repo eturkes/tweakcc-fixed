@@ -139,6 +139,7 @@ export function MiscView({ onSubmit }: MiscViewProps) {
     codeModeFileWatchdog: false,
     killedCommandIsError: false,
     compactNamesLoadedTools: false,
+    teammateTaskNoticeWake: false,
     skipSkillShellValidation: false,
     shimmer: { ...DEFAULT_SETTINGS.misc.shimmer },
     webFetchUserAgent: null as string | null,
@@ -1138,6 +1139,20 @@ export function MiscView({ onSubmit }: MiscViewProps) {
             ensureMisc();
             settings.misc!.compactNamesLoadedTools =
               !settings.misc!.compactNamesLoadedTools;
+          });
+        },
+      },
+      {
+        id: 'teammateTaskNoticeWake',
+        title: 'Idle teammates wake for their Monitor and background commands',
+        description:
+          'A named background agent (a teammate of an agent team) that starts a Monitor or a background command and then waits idle never wakes when that work ends: the notice stays queued and the teammate never reports. With this on, its idle wait takes the notice and starts its turn, as in Claude Code 2.1.337.',
+        getValue: () => settings.misc?.teammateTaskNoticeWake ?? false,
+        toggle: () => {
+          updateSettings(settings => {
+            ensureMisc();
+            settings.misc!.teammateTaskNoticeWake =
+              !settings.misc!.teammateTaskNoticeWake;
           });
         },
       },
